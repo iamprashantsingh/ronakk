@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ronak 💎</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+background:linear-gradient(135deg,#000000,#1a1a1a);
+color:white;
+font-family:'Poppins',sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* INTRO SCREEN */
+#intro{
+position:absolute;
+width:100%;height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:20;
+animation:fadeOut 3s forwards;
+animation-delay:3s;
+}
+
+#intro h1{
+font-family:'Cinzel',serif;
+font-size:2em;
+letter-spacing:3px;
+}
+
+@keyframes fadeOut{
+to{opacity:0;visibility:hidden;}
+}
+
+/* PASSWORD */
+#lock{
+position:absolute;
+width:100%;height:100%;
+background:#111;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+#lock input{
+padding:10px;
+margin-top:15px;
+border-radius:25px;
+border:none;
+text-align:center;
+}
+
+#lock button{
+margin-top:10px;
+padding:8px 20px;
+border:none;
+border-radius:25px;
+background:gold;
+cursor:pointer;
+}
+
+/* MAIN CARD */
+.card{
+width:360px;
+height:720px;
+background:linear-gradient(145deg,#111,#222);
+border-radius:30px;
+padding:20px;
+text-align:center;
+display:none;
+position:relative;
+box-shadow:0 0 40px rgba(255,215,0,0.2);
+}
+
+.card h1{
+font-family:'Cinzel',serif;
+color:gold;
+margin-bottom:10px;
+}
+
+#letter{
+min-height:80px;
+font-size:0.9em;
+margin-top:10px;
+}
+
+.countdown{
+margin-top:10px;
+color:gold;
+font-size:0.9em;
+}
+
+.slideshow{
+margin-top:15px;
+height:200px;
+border-radius:20px;
+overflow:hidden;
+}
+
+.slideshow img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+/* Buttons */
+button{
+padding:10px 20px;
+border:none;
+border-radius:25px;
+margin:8px;
+cursor:pointer;
+}
+
+.yes{
+background:gold;
+color:black;
+font-weight:bold;
+}
+
+.no{
+background:#333;
+color:white;
+}
+
+/* Controls */
+.controls{
+position:absolute;
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+}
+
+/* Celebration */
+#celebrate{
+position:absolute;
+width:100%;height:100%;
+background:black;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+#celebrate h2{
+font-family:'Cinzel',serif;
+color:gold;
+}
+
+.ring{
+font-size:60px;
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.3);}
+}
+
+/* Fireworks */
+.firework{
+position:absolute;
+width:6px;height:6px;
+background:gold;
+border-radius:50%;
+animation:explode 1s forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);}
+100%{transform:scale(10);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+<h1>Loading Something Special… 💎</h1>
+</div>
+
+<div id="lock">
+<h2>Enter Our Secret Code</h2>
+<input type="password" id="pass">
+<button onclick="unlock()">Unlock</button>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b1b3f8a.mp3?filename=romantic-indian-12624.mp3">
+</audio>
+
+<div class="card" id="card">
+<h1>Ronak 💎</h1>
+
+<div id="letter"></div>
+
+<div class="countdown" id="count"></div>
+
+<div class="slideshow">
+<img id="slide" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2">
+</div>
+
+<div>
+<button class="yes" onclick="celebrate()">YES 💍</button>
+<button class="no" id="noBtn">No 😏</button>
+</div>
+
+<div class="controls">
+<button onclick="toggleMusic()">🔊</button>
+<button onclick="changeVolume()">🔉</button>
+</div>
+
+<div id="celebrate">
+<div class="ring">💍</div>
+<h2>Forever Begins Now</h2>
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+function unlock(){
+if(document.getElementById("pass").value==="infinity"){
+document.getElementById("lock").style.display="none";
+document.getElementById("card").style.display="block";
+music.play();
+typeWriter();
+}else{alert("Wrong Code 😏");}
+}
+
+/* TYPEWRITER */
+const text="You are my once in a lifetime. My calm in chaos. My forever story. Will you marry me someday and be mine forever?";
+let i=0;
+function typeWriter(){
+if(i<text.length){
+document.getElementById("letter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+/* COUNTDOWN */
+function countdown(){
+const target=new Date("Feb 14, 2026 00:00:00").getTime();
+const now=new Date().getTime();
+const gap=target-now;
+const d=Math.floor(gap/(1000*60*60*24));
+const h=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+const m=Math.floor((gap%(1000*60*60))/(1000*60));
+document.getElementById("count").innerHTML=
+"Valentine Countdown: "+d+"d "+h+"h "+m+"m 💘";
+}
+setInterval(countdown,1000);
+
+/* SLIDESHOW */
+const imgs=[
+"https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2",
+"https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+"https://images.unsplash.com/photo-1492724441997-5dc865305da7"
+];
+let index=0;
+setInterval(()=>{
+index=(index+1)%imgs.length;
+document.getElementById("slide").src=imgs[index];
+},3000);
+
+/* MUSIC */
+const music=document.getElementById("music");
+let vol=0.5;
+music.volume=vol;
+function toggleMusic(){music.paused?music.play():music.pause();}
+function changeVolume(){vol+=0.2;if(vol>1)vol=0.2;music.volume=vol;}
+
+/* NO BUTTON RUN */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter",()=>{
+noBtn.style.position="absolute";
+noBtn.style.top=Math.random()*500+"px";
+noBtn.style.left=Math.random()*250+"px";
+});
+
+/* CELEBRATION */
+function celebrate(){
+document.getElementById("celebrate").style.display="flex";
+for(let i=0;i<50;i++){
+const fw=document.createElement("div");
+fw.className="firework";
+fw.style.left=Math.random()*100+"%";
+fw.style.top=Math.random()*100+"%";
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+}
+</script>
+
+</body>
+</html>
